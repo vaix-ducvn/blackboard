@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+.gradient-border-btn {
+  position: relative;
+  padding: 12px 32px;
+  background: transparent;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.gradient-border-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px; /* Border thickness */
+  border-radius: 40px;
+  background: linear-gradient(90deg, #ffffff 20%, #f37421 50%, #ffe174 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  z-index: -1;
+}
+
+.gradient-border-btn:hover::before {
+  filter: brightness(1.3);
+}
